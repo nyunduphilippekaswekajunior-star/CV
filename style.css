@@ -1,0 +1,260 @@
+/* ================= CONFIGURATION GLOBALE ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.cv-container {
+    display: flex;
+    width: 100%;
+    max-width: 1050px;
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* ================= BARRE LATÉRALE (GAUCHE) ================= */
+.sidebar {
+    width: 35%;
+    background-color: #0d3b66; /* Bleu profond identique à l'image */
+    color: #ffffff;
+    padding: 40px 25px;
+}
+
+.profile-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.profile-photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background-color: #cccccc;
+    background-size: cover;
+    background-position: center;
+    border: 5px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.sidebar-section {
+    margin-bottom: 35px;
+}
+
+.sidebar-section h3 {
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 6px;
+    margin-bottom: 15px;
+    color: #f4d35e; /* Or soft pour faire ressortir les titres */
+}
+
+.info-item {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.skills-list {
+    list-style: none;
+}
+
+.skills-list li {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    position: relative;
+    padding-left: 15px;
+}
+
+.skills-list li::before {
+    content: "•";
+    color: #f4d35e;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* Barres de progression adaptées */
+.skill-progress {
+    margin-bottom: 12px;
+}
+
+.skill-progress span {
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.progress-bar {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    height: 8px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.progress {
+    background-color: #f4d35e;
+    height: 100%;
+    width: 0%; /* Animé par le JavaScript */
+    border-radius: 10px;
+    transition: width 1.8s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+/* ================= CONTENU PRINCIPAL (DROITE) ================= */
+.main-content {
+    width: 65%;
+    padding: 50px 40px;
+    color: #333333;
+}
+
+.main-header h1 {
+    font-size: 2.4rem;
+    color: #0d3b66;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.main-header h2 {
+    font-size: 1.1rem;
+    color: #555555;
+    font-weight: 500;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.main-section {
+    margin-bottom: 35px;
+}
+
+.main-section h3 {
+    color: #0d3b66;
+    font-size: 1.3rem;
+    border-left: 4px solid #0d3b66;
+    padding-left: 10px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.profile-desc {
+    line-height: 1.6;
+    font-size: 0.95rem;
+    color: #444444;
+}
+
+/* Structure de la Timeline demandée sur le modèle */
+.timeline {
+    border-left: 2px solid #0d3b66;
+    padding-left: 25px;
+    margin-left: 10px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -32px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #0d3b66;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 2px #0d3b66;
+}
+
+.date {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #777777;
+    display: block;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.timeline-item h4 {
+    font-size: 1.1rem;
+    color: #222222;
+    margin-bottom: 3px;
+}
+
+.timeline-item h5 {
+    font-size: 0.95rem;
+    color: #666666;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.timeline-item ul {
+    padding-left: 20px;
+}
+
+.timeline-item li {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #444444;
+    margin-bottom: 6px;
+}
+
+.timeline-desc {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #444444;
+}
+
+/* ================= CLASSES D'ANIMATION VIA JS ================= */
+.animate-ready {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+
+.animate-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 850px) {
+    .cv-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 30px 20px;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 40px 20px;
+    }
+
+    .profile-photo {
+        width: 130px;
+        height: 130px;
+    }
+}
